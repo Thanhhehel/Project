@@ -1,0 +1,230 @@
+===============================================================================
+ZALOTOOLS KAIRODEV — BAO CAO TU DONG TAI & TONG HOP API
+===============================================================================
+Thoi gian quet : 2026-12-03T20:30:53.768Z
+Ten mien/Server: https://zalotool.nguyenchihuong.com
+Thu muc nguon  : /home/antigravity/Thanhhehel/Project/ZaloTools-KairoDev-Source
+Xac thuc key   : Khong (chi quet public + nguon cuc bo)
+
+-------------------------------------------------------------------------------
+1. KIEM TRA ENDPOINT CONG KHAI PHIA SERVER
+-------------------------------------------------------------------------------
+[GET /api/ui/latest] HTTP 200 | server=1.1 Caddy
+  Body: {"version":null}
+[GET /updates/app/latest.yml] HTTP 200
+  version: 2.0.0
+  files:
+    - url: ZaloTools-KairoDev-Setup-2.0.0.exe
+      sha512: jb77+WV+BRS1vyzl8WdWJ5jAkOVKoLfG4VBsma66lWQCZiHig0/GXAFTR0jDxHYQeK5336yiogSxMKM02HIAOQ==
+      size: 77224700
+  path: ZaloTools-KairoDev-Setup-2.0.0.exe
+  sha512: jb77+WV+BRS1vyzl8WdWJ5jAkOVKoLfG4VBsma66lWQCZiHig0/GXAFTR0jDxHYQeK5336yiogSxMKM02HIAOQ==
+  releaseDate: '2026-12-03T16:44:03.552Z'
+
+-------------------------------------------------------------------------------
+2. DANH MUC API TRICH XUAT TU MA NGUON CLIENT
+-------------------------------------------------------------------------------
+HTTP/SSE Endpoints (9):
+  - /api/auth
+  - /api/events
+  - /api/logout
+  - /api/rpc
+  - /api/rpc/
+  - /api/ui/latest
+  - /api/upload/check
+  - /updates/app/
+  - /updates/ui/
+
+REMOTE_CHANNELS -> POST /api/rpc (56 kenh):
+  - login                        : Đăng nhập Zalo bằng cookie, imei, userAgent
+  - login-qr                     : Khởi tạo đăng nhập Zalo bằng mã QR (phát ảnh QR qua SSE qr-event)
+  - logout                       : Đăng xuất tài khoản Zalo hiện tại
+  - get-saved-cookie             : Lấy cookie/imei/userAgent đã lưu gần nhất
+  - list-accounts                : Liệt kê danh sách tài khoản Zalo đã lưu
+  - login-account                : Chuyển/đăng nhập nhanh theo uid tài khoản đã lưu
+  - delete-account               : Xóa tài khoản Zalo khỏi danh sách đã lưu
+  - proxy:get                    : Lấy cấu hình proxy đơn (legacy)
+  - proxy:set                    : Thiết lập cấu hình proxy đơn
+  - proxy:test                   : Kiểm tra nhanh kết nối & độ trễ 1 proxy
+  - proxy:list                   : Lấy danh sách proxy, activeId và cấu hình xoay IP
+  - proxy:add                    : Thêm hoặc cập nhật proxy theo host:port
+  - proxy:update                 : Cập nhật thuộc tính proxy (bật/tắt, auth)
+  - proxy:remove                 : Xóa 1 proxy theo id
+  - proxy:clear-all              : Xóa toàn bộ danh sách proxy
+  - proxy:set-rotation           : Cấu hình tự động xoay proxy khi lỗi / sau N tin nhắn
+  - proxy:select                 : Chọn proxy đang dùng hoặc tắt proxy
+  - proxy:test-one               : Kiểm tra 1 proxy trong danh sách (phát SSE proxy-test-progress)
+  - proxy:test-all               : Kiểm tra toàn bộ proxy trong danh sách
+  - scan-members                 : Quét thành viên nhóm Zalo theo link/ID và bộ lọc (phát SSE scan-members-progress)
+  - list-saved-groups            : Liệt kê các nhóm đã quét và lưu trước đó
+  - load-saved-group             : Tải danh sách thành viên của 1 nhóm đã lưu
+  - delete-saved-group           : Xóa 1 nhóm đã lưu khỏi kho dữ liệu
+  - get-settings                 : Lấy cấu hình ứng dụng (theme, delayMs, randomizeIcon)
+  - save-settings                : Lưu cấu hình ứng dụng
+  - get-stats                    : Lấy thống kê tổng quan (totalScanned, groupCount, totalSuccess, totalFailed)
+  - reset-stats                  : Đặt lại thống kê về 0
+  - send-messages                : Gửi tin nhắn/tệp đính kèm hàng loạt (phát SSE send-progress)
+  - cancel-send                  : Hủy chiến dịch gửi hàng loạt đang chạy
+  - list-joined-groups           : Liệt kê các nhóm Zalo tài khoản đã tham gia
+  - get-join-group-info          : Xem trước thông tin nhóm từ link mời zalo.me/g/...
+  - join-group-by-link           : Gửi yêu cầu tham gia nhóm Zalo bằng link mời
+  - start-auto-group-send        : Bật lịch gửi bài tự động định kỳ vào các nhóm (phát SSE auto-group-send-progress)
+  - stop-auto-group-send         : Dừng lịch gửi nhóm tự động
+  - get-auto-group-send-state    : Lấy trạng thái bộ lập lịch gửi nhóm tự động
+  - chat:get-contacts            : Tải danh bạ bạn bè và hội thoại nhóm
+  - chat:load-history-cache      : Nạp cache lịch sử chat đã lưu
+  - chat:save-history-cache      : Lưu cache lịch sử chat
+  - chat:get-messages            : Lấy tin nhắn gần nhất của 1 hội thoại
+  - chat:sync-history            : Đồng bộ lịch sử tin nhắn cũ (phát SSE chat-history-batch/sync)
+  - chat:get-group-members       : Lấy danh sách thành viên trong nhóm chat
+  - chat:get-user-profile        : Lấy hồ sơ người dùng trong chat/nhóm
+  - chat:send-friend-request     : Gửi lời mời kết bạn theo userId
+  - chat:send-message            : Gửi tin nhắn văn bản, tệp đính kèm, mention hoặc quote
+  - chat:search-stickers         : Tìm kiếm sticker theo từ khóa
+  - chat:get-sticker-detail      : Lấy chi tiết 1 sticker theo ID
+  - chat:get-sticker-details     : Lấy chi tiết nhiều sticker theo mảng ID
+  - chat:send-sticker            : Gửi sticker chuẩn Zalo
+  - chat:send-custom-sticker     : Gửi sticker tùy biến từ URL .webp
+  - chat:react-message           : Thả biểu cảm vào tin nhắn
+  - chat:undo-message            : Thu hồi tin nhắn đã gửi
+  - chat:delete-message          : Xóa tin nhắn
+  - chat:start-call              : Khởi tạo cuộc gọi thoại/video
+  - chat:end-call                : Kết thúc cuộc gọi
+  - chat:get-status              : Kiểm tra trạng thái kết nối chat realtime
+  - chat:log-error               : Gửi log lỗi giao diện chat lên server
+
+LOCAL_CHANNELS (9 kenh):
+  - confirm-dialog
+  - info-dialog
+  - pick-files
+  - chat:paste-image
+  - chat:cleanup-temp-files
+  - chat:open-link
+  - chat:copy-text
+  - chat:copy-image
+  - chat:save-image
+
+LICENSE_CHANNELS (3 kenh):
+  - license:verify
+  - license:get
+  - license:clear
+
+EVENT_CHANNELS -> GET /api/events SSE (14 kenh):
+  - qr-event
+  - send-progress
+  - scan-members-progress
+  - mobile-login-event
+  - auto-group-send-progress
+  - proxy-test-progress
+  - chat-message
+  - chat-history-batch
+  - chat-history-sync
+  - chat-group-event
+  - chat-reaction
+  - chat-reaction-batch
+  - chat-message-undo
+  - chat-connection
+
+Preload window.zalo.* (94 phuong thuc):
+  - window.zalo.login(cookie, imei, userAgent)
+  - window.zalo.loginQr()
+  - window.zalo.testProxy(proxyConfig)
+  - window.zalo.setProxy(proxyConfig)
+  - window.zalo.getProxy()
+  - window.zalo.verifyLicense(key, allowGrace)
+  - window.zalo.getLicense()
+  - window.zalo.clearLicense()
+  - window.zalo.onQrEvent(callback)
+  - window.zalo.logout()
+  - window.zalo.listAccounts()
+  - window.zalo.loginAccount(uid)
+  - window.zalo.deleteAccount(uid)
+  - window.zalo.getSavedCookie()
+  - window.zalo.scanMembers(groupInput, filters = {}, source = 'web')
+  - window.zalo.getMobileConfig()
+  - window.zalo.saveMobileConfig(config)
+  - window.zalo.checkMobileBridge()
+  - window.zalo.startMobileLogin(phone, password)
+  - window.zalo.answerMobileLogin(value)
+  - window.zalo.listSavedGroups()
+  - window.zalo.loadSavedGroup(groupId, storeKey, scanInput)
+  - window.zalo.deleteSavedGroup(groupId, storeKey)
+  - window.zalo.pickFiles()
+  - window.zalo.getDroppedFilePath(file)
+  - window.zalo.pasteClipboardImage()
+  - window.zalo.cleanupChatTempFiles(filePaths)
+  - window.zalo.openChatLink(url)
+  - window.zalo.copyChatText(text)
+  - window.zalo.copyChatImage(url)
+  - window.zalo.saveChatImage(url)
+  - window.zalo.reactChatMessage(payload)
+  - window.zalo.undoChatMessage(payload)
+  - window.zalo.deleteChatMessage(payload)
+  - window.zalo.sendMessages(payload)
+  - window.zalo.cancelSend()
+  - window.zalo.listJoinedGroups()
+  - window.zalo.getJoinGroupInfo(link)
+  - window.zalo.joinGroupByLink(link)
+  - window.zalo.startAutoGroupSend(payload)
+  - window.zalo.stopAutoGroupSend()
+  - window.zalo.getAutoGroupSendState()
+  - window.zalo.getSettings()
+  - window.zalo.saveSettings(settings)
+  - window.zalo.getStats()
+  - window.zalo.resetStats()
+  - window.zalo.getChatContacts(force = false)
+  - window.zalo.loadChatHistoryCache()
+  - window.zalo.saveChatHistoryCache(cache)
+  - window.zalo.getChatMessages(threadId, threadType, count = 40)
+  - window.zalo.syncChatHistory(since = 0, maxPages = 50, resume = null)
+  - window.zalo.getChatGroupMembers(groupId, force = false)
+  - window.zalo.getChatUserProfile(userId, groupId)
+  - window.zalo.sendChatFriendRequest(userId, message = '')
+  - window.zalo.sendChatMessage(payload)
+  - window.zalo.searchChatStickers(keyword)
+  - window.zalo.getChatStickerDetail(stickerId)
+  - window.zalo.getChatStickerDetails(stickerIds)
+  - window.zalo.sendChatSticker(payload)
+  - window.zalo.sendChatCustomSticker(payload)
+  - window.zalo.startChatCall(payload)
+  - window.zalo.endChatCall(reason = 'user')
+  - window.zalo.getChatStatus()
+  - window.zalo.logChatError(where, error)
+  - window.zalo.confirmDialog(message, title)
+  - window.zalo.infoDialog(message, title, type)
+  - window.zalo.onSendProgress(callback)
+  - window.zalo.onScanMembersProgress(callback)
+  - window.zalo.onMobileLoginEvent(callback)
+  - window.zalo.onAutoGroupSendProgress(callback)
+  - window.zalo.onChatMessage(callback)
+  - window.zalo.onChatHistory(callback)
+  - window.zalo.onChatHistorySync(callback)
+  - window.zalo.onChatGroupEvent(callback)
+  - window.zalo.onChatReaction(callback)
+  - window.zalo.onChatReactionBatch(callback)
+  - window.zalo.onChatMessageUndo(callback)
+  - window.zalo.onChatConnection(callback)
+  - window.zalo.uiReady()
+  - window.zalo.getUpdateStatus()
+  - window.zalo.checkUpdates()
+  - window.zalo.applyUpdate()
+  - window.zalo.onUpdateStatus(callback)
+  - window.zalo.proxyList()
+  - window.zalo.proxyAdd(proxy)
+  - window.zalo.proxyUpdate(id, patch)
+  - window.zalo.proxyRemove(id)
+  - window.zalo.proxyClearAll()
+  - window.zalo.proxySetRotation(rotation)
+  - window.zalo.proxySelect(id)
+  - window.zalo.proxySelectNone()
+  - window.zalo.proxyTestOne(id)
+  - window.zalo.proxyTestAll()
+  - window.zalo.onProxyTestProgress(callback)
+
+-------------------------------------------------------------------------------
+3. KIEM TRA RPC CO XAC THUC (CHI CHAY KHI CO --key HOP LE)
+-------------------------------------------------------------------------------
+Bo qua: chua cung cap --key (hoac bien moi truong ZALOTOOL_KEY).
+De quet schema phan hoi RPC voi key hop le cua ban, chay:
+  node dump-zalo-apis.js --server https://zalotool.nguyenchihuong.com --key <YOUR_KEY> --probe-rpc
+

@@ -1,0 +1,56 @@
+{
+  "name": "zalo-pr-tool",
+  "version": "2.0.0",
+  "description": "ZaloTool desktop - giao dien, ket noi ZaloTool server",
+  "main": "main.js",
+  "author": "NCH",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.8"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.nch.zalotool",
+    "productName": "ZaloTools KairoDev",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "channels.js",
+      "remote-client.js",
+      "updater.js",
+      "server.json",
+      "update-public.pem",
+      "renderer/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://zalotool.nguyenchihuong.com/updates/app/"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "renderer/assets/zalo-tool-logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ZaloTools-KairoDev-Setup-${version}.${ext}"
+    }
+  }
+}

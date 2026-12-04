@@ -1,0 +1,3 @@
+provider: generic
+url: https://zalotool.nguyenchihuong.com/updates/app/
+updaterCacheDirName: zalo-pr-tool-updater

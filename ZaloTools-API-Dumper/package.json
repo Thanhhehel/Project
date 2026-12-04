@@ -1,0 +1,11 @@
+{
+  "name": "zalotools-api-dumper",
+  "version": "1.0.0",
+  "description": "CLI tool to inspect ZaloTools server endpoints, UI update bundles, and client/RPC APIs into a .txt report",
+  "main": "dump-zalo-apis.js",
+  "license": "ISC",
+  "scripts": {
+    "start": "node dump-zalo-apis.js",
+    "dump:local": "node dump-zalo-apis.js --server http://127.0.0.1:8787 --key LOCAL-DEV-KEY-2026 --probe-rpc"
+  }
+}

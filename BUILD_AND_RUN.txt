@@ -1,0 +1,37 @@
+ZaloTools KairoDev 2.0.0 — Hướng dẫn chạy Server dựng lại & Client không mã hoá
+================================================================================
+
+1. Thư mục & tài liệu chính:
+   - ./ZaloTools-KairoDev-Source/   : Mã nguồn Electron client (không mã hoá)
+   - ./ZaloTools-KairoDev-Server/   : Backend server Node.js dựng lại (zero deps)
+   - ./extracted-assets/            : 12 sticker .webp, 47 SVG icons, logo, metadata server
+   - ./API_REFERENCE.md             : Danh sách & tác dụng toàn bộ API (HTTP/SSE/IPC/Preload)
+   - ./ASSETS_MANIFEST.md           : Bảng kê hình ảnh & SHA-256
+   - ./REPORT.md                    : Báo cáo kỹ thuật tổng hợp
+
+2. Chạy Backend Server cục bộ (mặc định http://127.0.0.1:8787):
+   cd ZaloTools-KairoDev-Server
+   npm start
+   (Chạy kiểm thử tích hợp end-to-end: npm test)
+   (Key phát triển mặc định trong data/licenses.json: LOCAL-DEV-KEY-2026)
+
+3. Chạy Electron Client kết nối tới Server cục bộ:
+   cd ZaloTools-KairoDev-Source
+   npm install
+   ZALOTOOL_SERVER=http://127.0.0.1:8787 npm start
+   (Trên Windows PowerShell: $env:ZALOTOOL_SERVER="http://127.0.0.1:8787"; npm start)
+
+4. Đóng gói lại bộ cài Windows NSIS (.exe):
+   cd ZaloTools-KairoDev-Source
+   npm run build
+   Đầu ra: ./ZaloTools-KairoDev-Source/dist/ZaloTools-KairoDev-Setup-2.0.0.exe
+
+5. Đóng gói & ký Ed25519 bản cập nhật UI hot-update trên server cục bộ:
+   cd ZaloTools-KairoDev-Server
+   node tools/pack-ui-update.js 2.0.1 2.0.0
+   (Sao chép data/update-public.pem sang ZaloTools-KairoDev-Source/update-public.pem nếu dùng khóa tự ký)
+
+6. Chạy công cụ tự động tải & tổng hợp API ra tệp .txt (ZaloTools-API-Dumper):
+   node ZaloTools-API-Dumper/dump-zalo-apis.js --out ./zalo-api-dump.txt
+   (Kèm key hợp lệ để thăm dò schema RPC chỉ-đọc:
+    node ZaloTools-API-Dumper/dump-zalo-apis.js --server https://zalotool.nguyenchihuong.com --key <YOUR_KEY> --probe-rpc --out ./zalo-api-dump.txt)

@@ -1,0 +1,138 @@
+{
+  "svgCount": 47,
+  "svgList": [
+    "i-send",
+    "i-bot",
+    "i-megaphone",
+    "i-link",
+    "i-wallet",
+    "i-power",
+    "i-sun",
+    "i-moon",
+    "i-grid",
+    "i-users",
+    "i-user",
+    "i-card",
+    "i-globe",
+    "i-refresh",
+    "i-search",
+    "i-folder",
+    "i-folder-open",
+    "i-trash",
+    "i-paperclip",
+    "i-list",
+    "i-check",
+    "i-x",
+    "i-bar-chart",
+    "i-check-circle",
+    "i-x-circle",
+    "i-activity",
+    "i-file-text",
+    "i-file",
+    "i-settings",
+    "i-mail",
+    "i-palette",
+    "i-save",
+    "i-play",
+    "i-square",
+    "i-info",
+    "i-smartphone",
+    "i-key",
+    "i-shield",
+    "i-plus",
+    "i-message",
+    "i-phone",
+    "i-video",
+    "i-smile",
+    "i-more",
+    "i-pin",
+    "i-edit",
+    "i-tools"
+  ],
+  "stickers": [
+    {
+      "file": "stickers/sticker_01.webp",
+      "url": "https://f39-zfcloud.zdn.vn/f1b5ef58d6b976e72fa8/8207231670446916173?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 525820,
+      "sha256": "364ead12caf81040d4e36372ffa4d57d9ad8b07eae1a7bdcbe210a3159b1a82e"
+    },
+    {
+      "file": "stickers/sticker_02.webp",
+      "url": "https://f39-zfcloud.zdn.vn/ab764d817dbfdde184ae/4106159129335951739?createby=NPH_Bot.webp",
+      "status": 200,
+      "size": 4214886,
+      "sha256": "af70fa25e28f29e95ca1dc0309062919121cf7e451bf6c0d4d8b7afbab0cbe92"
+    },
+    {
+      "file": "stickers/sticker_03.webp",
+      "url": "https://f40-zfcloud.zdn.vn/b88bbb5381b221ec78a3/142171725256600001?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 906790,
+      "sha256": "3c4399d6d9e1c521de3c7eaec8059b563e0480a0c578fe7b83fa04e34f4cb6c5"
+    },
+    {
+      "file": "stickers/sticker_04.webp",
+      "url": "https://f40-zfcloud.zdn.vn/d6dccd834e54ee0ab745/1766991801258927379?createby=NDQ_Bot.webp",
+      "status": 200,
+      "size": 160018,
+      "sha256": "15901280caae72f2c6879d737ffbb662eabe47b11464e4247c2b4763252bb427"
+    },
+    {
+      "file": "stickers/sticker_05.webp",
+      "url": "https://f41-zfcloud.zdn.vn/44ddffd34734e76abe25/7093402548305041681?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 9960,
+      "sha256": "3d8bbb55e3e5ac3fd50f786ba22f8878df56264a14d9bcb4a3e668abcd31b6b7"
+    },
+    {
+      "file": "stickers/sticker_06.webp",
+      "url": "https://f40-zfcloud.zdn.vn/28a3319c9f703f2e6661/96610170487640519?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 9678,
+      "sha256": "15101779819b316adee548e6e764d44dffa81e1e53d2a1b4b41eddd7661673f8"
+    },
+    {
+      "file": "stickers/sticker_07.webp",
+      "url": "https://f38-zfcloud.zdn.vn/701696b8bbd41b8a42c5/456510219355936751?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 188774,
+      "sha256": "06e2b9e974d2388994654594d968a5ca6e8a6e913b6287b08a83482b83382188"
+    },
+    {
+      "file": "stickers/sticker_08.webp",
+      "url": "https://f39-zfcloud.zdn.vn/5fbf2e930d76ad28f467/854530751540408877?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 1087256,
+      "sha256": "bc78e4bc83228352f3086254d84e0fa300b3a5c1573ffdd0d1f1222040094d6d"
+    },
+    {
+      "file": "stickers/sticker_09.webp",
+      "url": "https://f39-zfcloud.zdn.vn/280bf99f6647c6199f56/418466785993844027?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 10552,
+      "sha256": "deac9b11016c52c4cdb81146370cbdfc0363f7cbd5b81c6fd061ac662d5d89a0"
+    },
+    {
+      "file": "stickers/sticker_10.webp",
+      "url": "https://f39-zfcloud.zdn.vn/9ab0f65a999839c66089/5037140197439616083?createby=NDQ_Bot.webp",
+      "status": 200,
+      "size": 16908,
+      "sha256": "790aa02ff99996efb2eb65797a91303ed7d9356b89a8c3164650c52127f947a2"
+    },
+    {
+      "file": "stickers/sticker_11.webp",
+      "url": "https://f41-zfcloud.zdn.vn/381f9bac9741371f6e50/5034766591681264435?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 4394,
+      "sha256": "47389a7c1715eabe84aeb7aa6329db38812354eaa3f6d621c8a6010d8ec78cf7"
+    },
+    {
+      "file": "stickers/sticker_12.webp",
+      "url": "https://f40-zfcloud.zdn.vn/eeae4763da877ad92396/343557141076782127?createby=HaHuyHoang_Bot.webp",
+      "status": 200,
+      "size": 505322,
+      "sha256": "759351e7840b9a5e4f1a08b38ab6e8453fb9c12d46b1b71c4818de26b6f63bf7"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "zalotools-kairodev-server",
+  "version": "2.0.0",
+  "description": "Reconstructed local backend server compatible with ZaloTools KairoDev 2.0.0 Electron client",
+  "main": "server.js",
+  "license": "ISC",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-server.js",
+    "pack-ui": "node tools/pack-ui-update.js"
+  }
+}

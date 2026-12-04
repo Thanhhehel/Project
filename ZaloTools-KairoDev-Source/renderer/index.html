@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https: data:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NguyenChiHuong Zalo Desktop</title>
+    <link rel="icon" type="image/png" href="assets/zalo-tool-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2Z"/></symbol><symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol><symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol><symbol id="i-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol><symbol id="i-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol></svg>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="15" height="14" rx="2"/><path d="m18 10 4-2v8l-4-2z"/></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="m5 12 3-3V4h8v5l3 3v2H5z"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5-5L7.5 3.5l3 3z"/><path d="m10.5 6.5-8 8a2.1 2.1 0 0 0 3 3l8-8"/><path d="m14 14 6.5 6.5M16.5 11.5l-5 5"/></symbol>
+    </svg>
+
+    <!-- ===== MAN HINH NHAP KEY KICH HOAT (truoc tien) ===== -->
+    <div id="license-gate" class="login-screen">
+      <div class="login-card">
+        <div class="login-logo"><img src="assets/zalo-tool-logo.png" alt="Zalo Tool" /></div>
+        <h1>Kích hoạt bản quyền</h1>
+        <p class="login-sub">Nhập key để sử dụng phần mềm</p>
+        <label class="field-label">Key kích hoạt</label>
+        <input id="license-input" class="text-input" placeholder="NCH-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" />
+        <button id="license-activate-btn" class="btn btn-primary btn-block">Kích hoạt</button>
+        <div id="license-status" class="proxy-status"></div>
+        <div class="note" style="justify-content:center"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Mỗi key dùng cho 1 máy. Liên hệ admin nếu cần cấp hoặc đổi key.</div>
+      </div>
+    </div>
+
+    <!-- ===== MAN HINH CHON PROXY (truoc login) ===== -->
+    <div id="proxy-gate" class="login-screen hidden">
+      <div class="login-card proxy-card">
+        <div class="login-logo"><img src="assets/zalo-tool-logo.png" alt="Zalo Tool" /></div>
+        <h1>Kết nối mạng</h1>
+        <p class="login-sub">Bắt buộc dùng proxy SOCKS5 để đăng nhập Zalo</p>
+        <div id="proxy-gate-saved" class="proxy-status ok hidden"></div>
+
+        <div id="proxy-form" class="proxy-form">
+          <div class="proxy-head">
+            <div class="proxy-title"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg> PROXY SOCKS5</div>
+            <span class="proxy-hint">Dán URL · tự tách 4 ô</span>
+          </div>
+          <div class="proxy-paste">
+            <span class="proxy-paste-ico"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span>
+            <input id="proxy-url" class="proxy-paste-input" placeholder="socks5://user:pass@host:port · host:port:user:pass" />
+          </div>
+          <div class="proxy-divider"><span>CHI TIẾT</span></div>
+          <div class="proxy-grid hp">
+            <div>
+              <label class="field-label">Host / IP</label>
+              <input id="proxy-host" class="text-input" placeholder="vd 1.2.3.4" />
+            </div>
+            <div>
+              <label class="field-label">Port</label>
+              <input id="proxy-port" class="text-input" type="number" min="1" max="65535" placeholder="8080" />
+            </div>
+          </div>
+          <div class="proxy-grid two">
+            <div>
+              <label class="field-label">User</label>
+              <input id="proxy-user" class="text-input" placeholder="(nếu có)" autocomplete="off" />
+            </div>
+            <div>
+              <label class="field-label">Mật khẩu</label>
+              <input id="proxy-pass" class="text-input" type="password" placeholder="(nếu có)" autocomplete="off" />
+            </div>
+          </div>
+          <div class="proxy-actions">
+            <button id="proxy-test-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-activity"></use></svg> Test proxy</button>
+          </div>
+          <div id="proxy-status" class="proxy-status"></div>
+          <button id="proxy-continue-btn" class="btn btn-primary btn-block" disabled>Tiếp tục →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MAN HINH DANG NHAP ===== -->
+    <div id="login-screen" class="login-screen hidden">
+      <div class="login-card">
+        <div class="login-logo"><img src="assets/zalo-tool-logo.png" alt="Zalo Tool" /></div>
+        <h1>NguyenChiHuong</h1>
+        <p class="login-sub">Đăng nhập tài khoản Zalo</p>
+        <button id="change-proxy-btn" type="button" class="link-btn"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg> Đổi proxy</button>
+
+        <div id="saved-accounts" class="saved-accounts hidden">
+          <div class="saved-accounts-label">Tài khoản đã lưu</div>
+          <div id="account-list" class="account-list"></div>
+          <button id="add-account-btn" class="link-btn">+ Đăng nhập tài khoản khác</button>
+        </div>
+
+        <div id="login-forms">
+        <div class="login-tabs">
+          <button class="login-tab active" data-mode="qr"><svg class="ico" aria-hidden="true"><use href="#i-smartphone"></use></svg> Quét QR</button>
+          <button class="login-tab" data-mode="cookie"><svg class="ico" aria-hidden="true"><use href="#i-key"></use></svg> Cookie</button>
+        </div>
+
+        <!-- CHE DO QR -->
+        <div id="mode-qr" class="login-mode">
+          <div id="qr-box" class="qr-box">
+            <div id="qr-placeholder" class="qr-placeholder">
+              Bấm "Lấy mã QR" rồi mở Zalo trên điện thoại → Quét QR để đăng nhập.
+            </div>
+            <img id="qr-img" class="qr-img hidden" alt="QR" />
+          </div>
+          <div id="qr-status" class="qr-status"></div>
+          <button id="qr-btn" class="btn btn-primary btn-block">
+            <span class="btn-text">Lấy mã QR</span>
+          </button>
+        </div>
+
+        <!-- CHE DO COOKIE -->
+        <div id="mode-cookie" class="login-mode hidden">
+          <label class="field-label">Cookie Zalo</label>
+          <textarea
+            id="cookie-input"
+            class="cookie-input"
+            placeholder="Dán cookie tại đây (chuỗi zpw_sek=... hoặc JSON export từ extension)"
+          ></textarea>
+
+          <label class="field-label">imei <span class="field-opt">(bắt buộc nếu login lỗi)</span></label>
+          <input
+            id="imei-input"
+            class="text-input"
+            placeholder="vd: 69b80058-045e-...-d9f06f9f2c432a46"
+          />
+
+          <button id="toggle-ua" type="button" class="link-btn"><svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg> User-Agent nâng cao</button>
+          <textarea
+            id="ua-input"
+            class="cookie-input hidden"
+            placeholder="Để trống dùng mặc định Windows Chrome/Edge"
+          ></textarea>
+
+          <button id="login-btn" class="btn btn-primary btn-block">
+            <span class="btn-text">Đăng nhập</span>
+          </button>
+        </div>
+        </div>
+
+        <div id="login-error" class="login-error"></div>
+      </div>
+    </div>
+
+    <!-- ===== MAN HINH CHINH ===== -->
+    <div id="app-screen" class="app-shell hidden">
+      <!-- THANH TAB DOC -->
+      <nav class="rail">
+        <div class="rail-brand">
+          <div class="rail-logo"><img src="assets/zalo-tool-logo.png" alt="Zalo Tool" /></div>
+          <div><strong>Zalo Tool</strong><span>KAIRODEV WORKSPACE</span></div>
+        </div>
+        <div id="rail-accounts" class="rail-accounts"></div>
+        <button class="rail-btn active" data-tab="chat" title="Tin nhắn Zalo">
+          <span class="rail-ico"><svg class="ico" aria-hidden="true"><use href="#i-message"></use></svg></span>
+          <span class="rail-label">Tin nhắn</span>
+        </button>
+        <button class="rail-btn" data-tab="tools" title="Công cụ hỗ trợ">
+          <span class="rail-ico"><svg class="ico" aria-hidden="true"><use href="#i-tools"></use></svg></span>
+          <span class="rail-label">Công cụ</span>
+        </button>
+        <div class="rail-spacer"></div>
+        <button id="theme-toggle" class="rail-btn" title="Đổi sáng/tối">
+          <span class="rail-ico" id="theme-ico"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></span>
+          <span class="rail-label">Giao diện</span>
+        </button>
+      </nav>
+
+      <!-- ===== TAB: ZALO CHAT ===== -->
+      <section class="tab-page active" data-page="chat">
+        <div class="zalo-chat">
+          <aside class="chat-sidebar">
+            <div class="chat-sidebar-head">
+              <div class="chat-profile-row">
+                <img id="chat-own-avatar" class="chat-avatar chat-avatar-lg" alt="" referrerpolicy="no-referrer" />
+                <div class="chat-profile-meta">
+                  <strong id="chat-own-name">Tài khoản Zalo</strong>
+                  <span id="chat-api-status"><i></i> Đang kết nối...</span>
+                </div>
+                <button id="chat-refresh-btn" class="chat-icon-btn" title="Làm mới danh bạ"><svg class="ico"><use href="#i-refresh"></use></svg></button>
+              </div>
+              <button id="chat-history-sync-btn" class="chat-history-sync-btn" type="button" title="Tải lịch sử tin nhắn cũ khi bạn cần">
+                <svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                Đồng bộ tin cũ
+              </button>
+              <div class="chat-search">
+                <svg class="ico"><use href="#i-search"></use></svg>
+                <input id="chat-search-input" placeholder="Tìm kiếm bạn bè, nhóm..." />
+              </div>
+              <div class="chat-filter-tabs">
+                <button class="active" data-chat-filter="all">Tất cả</button>
+                <button data-chat-filter="friend">Cá nhân</button>
+                <button data-chat-filter="group">Nhóm</button>
+              </div>
+            </div>
+            <div id="chat-conversation-list" class="chat-conversation-list">
+              <div class="chat-list-loading"><span class="chat-spinner"></span> Đang tải danh bạ...</div>
+            </div>
+          </aside>
+
+          <main class="chat-room">
+            <div id="chat-room-empty" class="chat-room-empty">
+              <div class="chat-welcome-art"><svg class="ico"><use href="#i-message"></use></svg></div>
+              <h2>Chào mừng đến Zalo Desktop</h2>
+              <p>Chọn một người bạn hoặc nhóm để bắt đầu trò chuyện.</p>
+              <span>Tin nhắn mới được đồng bộ theo thời gian thực qua API Zalo.</span>
+            </div>
+
+            <div id="chat-room-active" class="chat-room-active hidden">
+              <header class="chat-room-header">
+                <img id="chat-active-avatar" class="chat-avatar chat-avatar-lg" alt="" referrerpolicy="no-referrer" />
+                <div class="chat-room-meta">
+                  <strong id="chat-active-name">—</strong>
+                  <span id="chat-active-subtitle">Sẵn sàng trò chuyện</span>
+                </div>
+                <div class="chat-room-actions">
+                  <button id="chat-pin-btn" class="chat-icon-btn" title="Ghim cuộc trò chuyện"><svg class="ico"><use href="#i-pin"></use></svg></button>
+                  <button id="chat-rename-btn" class="chat-icon-btn" title="Đặt tên gợi nhớ"><svg class="ico"><use href="#i-edit"></use></svg></button>
+                  <button id="chat-voice-call-btn" class="chat-icon-btn" title="Gọi thoại"><svg class="ico"><use href="#i-phone"></use></svg></button>
+                  <button id="chat-video-call-btn" class="chat-icon-btn" title="Gọi video"><svg class="ico"><use href="#i-video"></use></svg></button>
+                  <button id="chat-info-btn" class="chat-icon-btn" title="Thông tin"><svg class="ico"><use href="#i-more"></use></svg></button>
+                </div>
+              </header>
+
+              <div id="chat-group-requests" class="chat-group-requests hidden"></div>
+              <button id="chat-pinned-message" class="chat-pinned-message hidden" type="button"></button>
+              <div id="chat-message-list" class="chat-message-list"></div>
+              <div id="chat-send-error" class="chat-send-error hidden"></div>
+              <div id="chat-drop-overlay" class="chat-drop-overlay hidden">
+                <div><svg class="ico"><use href="#i-paperclip"></use></svg><strong>Thả file để gửi</strong><span>Ảnh và tệp sẽ được thêm vào tin nhắn hiện tại</span></div>
+              </div>
+              <div id="chat-selection-bar" class="chat-selection-bar hidden"><strong id="chat-selection-count">0 tin nhắn</strong><button id="chat-selection-close" type="button">Hủy chọn</button></div>
+
+              <footer class="chat-composer">
+                <div id="chat-reply-preview" class="chat-reply-preview hidden"></div>
+                <div id="chat-attachment-preview" class="chat-attachment-preview hidden"></div>
+                <div id="chat-mention-picker" class="chat-mention-picker hidden"></div>
+                <div id="chat-sticker-picker" class="chat-sticker-picker hidden">
+                  <div class="chat-sticker-tabs">
+                    <button type="button" class="active" data-sticker-tab="zalo">STICKER</button>
+                    <button type="button" data-sticker-tab="custom">EMOJI</button>
+                  </div>
+                  <div id="chat-sticker-zalo-pane" class="chat-sticker-pane">
+                    <label class="chat-sticker-search">
+                      <svg class="ico"><use href="#i-search"></use></svg>
+                      <input id="chat-sticker-search-input" type="search" placeholder="Tìm sticker: vui, cảm ơn, haha..." autocomplete="off" />
+                    </label>
+                    <div class="chat-sticker-section-title"><strong>Gần đây</strong><button id="chat-custom-sticker-toggle" type="button">+ Thêm WebP</button></div>
+                    <div id="chat-custom-sticker-presets" class="chat-sticker-results chat-custom-sticker-presets"></div>
+                    <div id="chat-sticker-results" class="chat-sticker-results hidden">
+                      <div class="chat-sticker-empty">Nhập từ khóa để tìm sticker trên Zalo.</div>
+                    </div>
+                    <div id="chat-custom-sticker-form" class="chat-custom-sticker-form hidden">
+                      <label class="chat-sticker-field"><span>Link sticker WebP của bot</span><input id="chat-custom-sticker-url" type="url" placeholder="https://.../sticker.webp" spellcheck="false" /></label>
+                      <div class="chat-sticker-size-row">
+                        <label><span>Rộng</span><input id="chat-custom-sticker-width" type="number" min="1" max="2048" value="512" /></label>
+                        <label><span>Cao</span><input id="chat-custom-sticker-height" type="number" min="1" max="2048" value="512" /></label>
+                      </div>
+                      <div id="chat-custom-sticker-preview" class="chat-custom-sticker-preview"><span>Dán link WebP để xem trước</span></div>
+                      <div id="chat-custom-sticker-error" class="chat-custom-sticker-error hidden"></div>
+                      <button id="chat-custom-sticker-send" class="chat-custom-sticker-send" type="button">Gửi dưới dạng sticker</button>
+                      <small>Nếu Zalo từ chối custom sticker, ứng dụng sẽ tự gửi WebP dưới dạng ảnh.</small>
+                    </div>
+                  </div>
+                  <div id="chat-sticker-custom-pane" class="chat-sticker-pane hidden">
+                    <div id="chat-emoji-results" class="chat-emoji-results"></div>
+                  </div>
+                </div>
+                <div class="chat-composer-tools">
+                  <button id="chat-attach-btn" class="chat-icon-btn" title="Gửi ảnh hoặc tệp"><svg class="ico"><use href="#i-paperclip"></use></svg></button>
+                  <button id="chat-emoji-btn" class="chat-icon-btn" title="Biểu cảm"><svg class="ico"><use href="#i-smile"></use></svg></button>
+                </div>
+                <textarea id="chat-message-input" rows="1" placeholder="Nhập tin nhắn, Enter để gửi..."></textarea>
+                <button id="chat-send-btn" class="chat-send-btn" title="Gửi tin nhắn"><svg class="ico"><use href="#i-send"></use></svg></button>
+              </footer>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- ===== TAB: CONG CU HO TRO ===== -->
+      <section class="tab-page" data-page="tools">
+        <div class="tools-home">
+          <div class="tools-home-head">
+            <span class="tools-kicker">TRUNG TÂM HỖ TRỢ</span>
+            <h1>Công cụ Zalo của bạn</h1>
+            <p>Toàn bộ chức năng hiện có được giữ nguyên và gom gọn tại đây.</p>
+          </div>
+          <div class="tools-grid">
+            <button class="tool-launch-card blue" data-tool-tab="send"><span><svg class="ico"><use href="#i-send"></use></svg></span><strong>Gửi tin riêng</strong><small>Quét thành viên và gửi PR theo danh sách</small><b>Mở công cụ →</b></button>
+            <button class="tool-launch-card violet" data-tool-tab="groups"><span><svg class="ico"><use href="#i-megaphone"></use></svg></span><strong>Gửi nhóm tự động</strong><small>Lên nội dung và lịch autosend cho nhiều nhóm</small><b>Mở công cụ →</b></button>
+            <button class="tool-launch-card cyan" data-tool-tab="dashboard"><span><svg class="ico"><use href="#i-bar-chart"></use></svg></span><strong>Thống kê</strong><small>Theo dõi tiến trình, kết quả và nhật ký gửi</small><b>Xem báo cáo →</b></button>
+            <button class="tool-launch-card amber" data-tool-tab="join"><span><svg class="ico"><use href="#i-link"></use></svg></span><strong>Tham gia nhóm</strong><small>Xem thông tin và vào nhóm từ liên kết Zalo</small><b>Mở công cụ →</b></button>
+            <button class="tool-launch-card emerald" data-tool-tab="proxy"><span><svg class="ico"><use href="#i-globe"></use></svg></span><strong>Quản lý proxy</strong><small>Thêm hàng loạt, kiểm tra và tự xoay sau mỗi 10 tin</small><b>Mở quản lý →</b></button>
+            <button class="tool-launch-card slate" data-tool-tab="settings"><span><svg class="ico"><use href="#i-settings"></use></svg></span><strong>Cài đặt</strong><small>Tài khoản, độ trễ gửi và tùy chỉnh giao diện</small><b>Mở cài đặt →</b></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: GUI PR ===== -->
+      <section class="tab-page" data-page="send">
+        <div class="app">
+          <!-- COT TRAI -->
+          <aside class="sidebar">
+            <div class="account-bar">
+              <img id="account-avatar" class="account-avatar" alt="" referrerpolicy="no-referrer" />
+              <div class="account-meta">
+                <div id="account-name" class="account-name">Đang tải...</div>
+                <div id="account-id" class="account-id"></div>
+              </div>
+            </div>
+
+            <div class="panel-title">
+              <span class="panel-ico"><svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg></span> Gửi tin nhắn riêng cho từng người
+            </div>
+
+            <div class="card">
+              <label class="field-label">Nhóm để lấy thành viên</label>
+              <input
+                id="group-input"
+                class="text-input"
+                placeholder="https://zalo.me/g/xxxxxx hoặc ID nhóm"
+              />
+              <button id="scan-btn" class="btn btn-amber btn-block">
+                <span class="btn-text"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg> Quét thành viên</span>
+              </button>
+              <div class="scan-member-filters">
+                <span>Loại trừ khi quét:</span>
+                <label><input id="scan-exclude-owner" type="checkbox" /> Trưởng nhóm</label>
+                <label><input id="scan-exclude-admin" type="checkbox" /> Phó nhóm</label>
+                <label><input id="scan-exclude-locked" type="checkbox" /> Tài khoản bị khóa</label>
+              </div>
+            </div>
+
+            <div class="card">
+              <label class="field-label"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg> Danh sách đã lưu</label>
+              <select id="saved-select" class="text-input">
+                <option value="">— Chọn nhóm đã quét trước đó —</option>
+              </select>
+              <div class="row-saved">
+                <button id="load-saved-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"></use></svg> Mở</button>
+                <button id="delete-saved-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-trash"></use></svg> Xóa</button>
+              </div>
+              <div class="note">
+                <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Nhóm quét Web chỉ hiện cho đúng tài khoản đã quét. Nhóm quét API V6 dùng chung giữa các tài khoản, gồm cả tiến trình gửi.
+              </div>
+            </div>
+
+            <div id="group-info" class="group-info hidden">
+              <div id="group-name" class="group-name"></div>
+              <div id="group-count" class="group-count"></div>
+            </div>
+
+            <div class="card">
+              <label class="field-label">Nội dung tin</label>
+              <textarea
+                id="content-input"
+                class="content-input"
+                placeholder="Tin sẽ được gửi riêng cho từng người..."
+              ></textarea>
+
+              <div class="row-between">
+                <button id="attach-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-paperclip"></use></svg> Đính kèm</button>
+                <span id="attach-count" class="attach-count">0 tệp</span>
+              </div>
+              <div id="attach-list" class="attach-list"></div>
+            </div>
+          </aside>
+
+          <!-- COT PHAI -->
+          <main class="content">
+            <div class="content-header">
+              <div class="panel-title">
+                <span class="panel-ico"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg></span> Danh sách thành viên
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap">
+                <span class="search-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></span>
+                <input id="search-input" class="search-input" placeholder="Tìm theo tên / UID..." />
+              </div>
+              <div class="selected-count">Đã chọn: <span id="selected-count">0</span></div>
+            </div>
+
+            <div class="member-filters" aria-label="Lọc thành viên">
+              <select id="member-role-filter" class="text-input" title="Lọc theo vai trò">
+                <option value="all">Vai trò: Tất cả</option>
+                <option value="owner">Chỉ trưởng nhóm</option>
+                <option value="admin">Chỉ phó nhóm</option>
+                <option value="member">Chỉ thành viên thường</option>
+              </select>
+              <select id="member-lock-filter" class="text-input" title="Lọc theo trạng thái tài khoản">
+                <option value="all">Tài khoản: Tất cả</option>
+                <option value="active">Chỉ đang hoạt động</option>
+                <option value="locked">Chỉ tài khoản bị khóa</option>
+              </select>
+            </div>
+
+            <div class="action-row">
+              <button id="select-all-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg> Chọn tất cả</button>
+              <button id="select-pending-btn" class="btn btn-ghost">Chọn chưa gửi/lỗi</button>
+              <button id="select-failed-btn" class="btn btn-ghost">Chọn lỗi</button>
+              <button id="deselect-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg> Bỏ chọn</button>
+            </div>
+
+            <button id="send-btn" class="btn btn-send btn-block" disabled><svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg> Gửi cho người đã chọn
+            </button>
+
+            <div id="member-list" class="member-list">
+              <div class="empty-state">Chưa có thành viên. Hãy quét nhóm ở cột bên trái.</div>
+            </div>
+            <footer id="member-pagination" class="list-pagination hidden" aria-label="Phân trang danh sách thành viên">
+              <span id="member-page-summary"></span>
+              <div>
+                <button id="member-page-prev" class="pagination-btn" type="button" aria-label="Trang trước">‹</button>
+                <span id="member-page-current" class="pagination-current"></span>
+                <button id="member-page-next" class="pagination-btn" type="button" aria-label="Trang sau">›</button>
+              </div>
+            </footer>
+          </main>
+        </div>
+      </section>
+
+      <!-- ===== TAB: GUI NHOM ===== -->
+      <section class="tab-page" data-page="groups">
+        <div class="app">
+          <!-- COT TRAI: cau hinh bai dang -->
+          <aside class="sidebar">
+            <div class="panel-title">
+              <span class="panel-ico"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"></use></svg></span> Bài đăng nhóm tự động
+            </div>
+
+            <div class="card">
+              <label class="field-label">Bài đăng</label>
+              <div class="auto-post-row">
+                <select id="auto-post-select" class="text-input">
+                  <option value="post-1">Bài đăng 1</option>
+                </select>
+                <button id="add-auto-post-btn" class="btn btn-ghost btn-mini"><svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg> Bài</button>
+                <button id="delete-auto-post-btn" class="btn btn-ghost btn-mini"><svg class="ico" aria-hidden="true"><use href="#i-trash"></use></svg> Xóa</button>
+              </div>
+              <input
+                id="auto-post-title"
+                class="text-input auto-post-title"
+                placeholder="Tên bài đăng"
+                value="Bài đăng 1"
+              />
+              <textarea
+                id="auto-content-input"
+                class="content-input auto-content-input"
+                placeholder="Nội dung riêng để gửi vào nhóm..."
+              ></textarea>
+              <div class="row-between">
+                <button id="auto-attach-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-paperclip"></use></svg> Đính kèm bài nhóm</button>
+                <span id="auto-attach-count" class="attach-count">0 tệp</span>
+              </div>
+              <div id="auto-attach-list" class="attach-list"></div>
+            </div>
+
+            <div class="card">
+              <label class="field-label">Chu kỳ gửi lại</label>
+              <div class="auto-time-row">
+                <input id="auto-interval-value" class="num-input" type="number" min="1" step="1" value="60" />
+                <select id="auto-interval-unit" class="text-input">
+                  <option value="minute">Phút</option>
+                  <option value="hour">Giờ</option>
+                </select>
+              </div>
+              <div class="row-saved">
+                <button id="start-auto-send-btn" class="btn btn-amber"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> Bật autosend</button>
+                <button id="stop-auto-send-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-square"></use></svg> Tắt</button>
+              </div>
+              <div id="auto-send-status" class="note">
+                <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Mỗi bài đăng có nội dung, đính kèm và danh sách nhóm riêng.
+              </div>
+            </div>
+          </aside>
+
+          <!-- COT PHAI: danh sach nhom -->
+          <main class="content">
+            <div class="content-header">
+              <div class="row-between">
+                <div class="panel-title">
+                  <span class="panel-ico"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"></use></svg></span> Nhóm nhận bài này
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <button id="refresh-auto-groups-btn" class="btn btn-ghost btn-mini"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg> Lấy nhóm</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap">
+                <span class="search-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></span>
+                <input id="auto-group-search" class="search-input" placeholder="Tìm nhóm theo tên / ID..." />
+              </div>
+              <div class="selected-count">Đã chọn: <span id="auto-group-count">0 / 0</span></div>
+            </div>
+
+            <button id="save-auto-post-btn" class="btn btn-primary btn-block" style="margin-bottom:12px"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> Lưu nhóm cho bài đang chọn</button>
+
+            <div id="auto-group-list" class="member-list">
+              <div class="empty-state">Bấm "Lấy nhóm" để tải danh sách nhóm bạn đang tham gia.</div>
+            </div>
+            <footer id="auto-group-pagination" class="list-pagination hidden" aria-label="Phân trang danh sách nhóm">
+              <span id="auto-group-page-summary"></span>
+              <div>
+                <button id="auto-group-page-prev" class="pagination-btn" type="button" aria-label="Trang trước">‹</button>
+                <span id="auto-group-page-current" class="pagination-current"></span>
+                <button id="auto-group-page-next" class="pagination-btn" type="button" aria-label="Trang sau">›</button>
+              </div>
+            </footer>
+          </main>
+        </div>
+      </section>
+
+      <!-- ===== TAB: DASHBOARD ===== -->
+      <section class="tab-page" data-page="dashboard">
+        <div class="page-inner">
+          <h2 class="page-title"><svg class="ico" aria-hidden="true"><use href="#i-bar-chart"></use></svg> Thống kê</h2>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></div>
+              <div class="stat-value" id="stat-scanned">0</div>
+              <div class="stat-label">Người đã quét (duy nhất)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg></div>
+              <div class="stat-value" id="stat-groups">0</div>
+              <div class="stat-label">Nhóm đã lưu</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico"><svg class="ico" aria-hidden="true"><use href="#i-check-circle"></use></svg></div>
+              <div class="stat-value" id="stat-success">0</div>
+              <div class="stat-label">Tin gửi thành công</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico"><svg class="ico" aria-hidden="true"><use href="#i-x-circle"></use></svg></div>
+              <div class="stat-value" id="stat-fail">0</div>
+              <div class="stat-label">Tin gửi thất bại</div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <span class="panel-ico"><svg class="ico" aria-hidden="true"><use href="#i-activity"></use></svg></span> Tiến trình gửi hiện tại
+            </div>
+            <div id="dash-idle" class="dash-idle">Chưa có phiên gửi nào đang chạy.</div>
+            <div id="dash-progress" class="dash-progress hidden">
+              <div class="progress-bar big">
+                <div id="dash-progress-fill" class="progress-fill"></div>
+              </div>
+              <div class="dash-progress-stats">
+                <div><span id="dash-sent">0</span><small>Đã gửi</small></div>
+                <div><span id="dash-ok" class="ok">0</span><small>Thành công</small></div>
+                <div><span id="dash-err" class="err">0</span><small>Thất bại</small></div>
+                <div><span id="dash-remain">0</span><small>Còn lại</small></div>
+              </div>
+              <div id="dash-current" class="dash-current"></div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <span class="panel-ico"><svg class="ico" aria-hidden="true"><use href="#i-file-text"></use></svg></span> Nhật ký gửi
+              <button id="clear-log" class="btn btn-ghost log-clear">Xóa log</button>
+            </div>
+            <div id="send-log" class="send-log">
+              <div class="dash-idle">Chưa có log. Log sẽ hiện khi bắt đầu gửi.</div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <span class="panel-ico"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg></span> Nhóm đã lưu
+            </div>
+            <div id="dash-groups" class="dash-groups"></div>
+          </div>
+
+          <div class="row-end">
+            <button id="refresh-stats" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg> Làm mới</button>
+            <button id="reset-stats" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-trash"></use></svg> Reset số liệu gửi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: THAM GIA NHOM ===== -->
+      <section class="tab-page" data-page="join">
+        <div class="page-inner narrow">
+          <h2 class="page-title"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg> Tham gia nhóm</h2>
+
+          <div class="dash-card">
+            <div class="dash-card-head">Link nhóm Zalo</div>
+            <input
+              id="join-link-input"
+              class="text-input"
+              placeholder="https://zalo.me/g/xxxxxx"
+            />
+            <div class="row-saved">
+              <button id="preview-join-group-btn" class="btn btn-ghost">Xem thông tin</button>
+              <button id="join-group-btn" class="btn btn-amber">Tham gia</button>
+            </div>
+            <div id="join-group-status" class="note">
+              <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Dán link nhóm, xem thông tin rồi bấm tham gia.
+            </div>
+          </div>
+
+          <div id="join-group-info" class="dash-card hidden">
+            <div class="dash-card-head">Thông tin nhóm</div>
+            <div class="join-preview">
+              <img id="join-group-avatar" class="join-avatar" alt="" referrerpolicy="no-referrer" />
+              <div class="join-meta">
+                <div id="join-group-name" class="join-name">—</div>
+                <div id="join-group-members" class="join-members"></div>
+                <div id="join-group-desc" class="join-desc"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: QUAN LY PROXY ===== -->
+      <section class="tab-page" data-page="proxy">
+        <div class="page-inner proxy-page">
+          <div class="proxy-page-head">
+            <div>
+              <h2 class="page-title"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg> Quản lý proxy</h2>
+              <p>Thêm nhiều proxy SOCKS5, kiểm tra trạng thái và quản lý proxy được tự xoay khi gửi tin hàng loạt.</p>
+            </div>
+            <div id="proxy-active-summary" class="proxy-active-summary">Chưa dùng proxy</div>
+          </div>
+
+          <div class="proxy-manager-grid">
+            <div class="dash-card proxy-import-card">
+              <div class="dash-card-head"><svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg> Thêm proxy hàng loạt</div>
+              <label class="field-label" for="proxy-bulk-input">Mỗi proxy một dòng</label>
+              <textarea id="proxy-bulk-input" class="content-input proxy-bulk-input" spellcheck="false" placeholder="host:port&#10;host:port:user:password&#10;socks5://user:password@host:port"></textarea>
+              <div class="proxy-import-actions">
+                <button id="proxy-import-btn" class="btn btn-primary"><svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg> Thêm vào danh sách</button>
+                <span id="proxy-import-status" class="saved-hint" aria-live="polite"></span>
+              </div>
+              <div class="note"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Chỉ hỗ trợ SOCKS5. Proxy trùng host, port và user sẽ được cập nhật thay vì tạo bản sao.</div>
+            </div>
+
+            <div class="dash-card proxy-rotation-card">
+              <div class="dash-card-head"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg> Xoay proxy khi gửi tin</div>
+              <div class="proxy-rotation-info">
+                <div class="proxy-rotation-cycle"><strong id="proxy-rotate-every-messages">10</strong><span>tin thành công</span></div>
+                <div>
+                  <div class="set-label">Tự xoay ngẫu nhiên</div>
+                  <div class="set-desc">Sau mỗi chu kỳ, công cụ chọn một proxy đang bật khác proxy hiện tại.</div>
+                </div>
+              </div>
+              <div class="proxy-setting proxy-failover-setting">
+                <div>
+                  <div class="set-label">Tự đổi ngay khi lỗi mạng</div>
+                  <div class="set-desc">Chuyển sang proxy khác nếu kết nối đang dùng gặp lỗi mạng.</div>
+                </div>
+                <label class="switch">
+                  <input id="proxy-auto-failover" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="note"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Cần tối thiểu 2 proxy đang bật để tự xoay. Proxy tắt sẽ không được chọn.</div>
+              <button id="proxy-save-rotation-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> Lưu cài đặt xử lý lỗi</button>
+            </div>
+          </div>
+
+          <div class="dash-card proxy-list-card">
+            <div class="proxy-list-head">
+              <div>
+                <div class="dash-card-head"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg> Danh sách proxy <span id="proxy-count" class="proxy-count">0</span></div>
+                <div id="proxy-manager-status" class="set-desc" aria-live="polite">Đang tải danh sách...</div>
+              </div>
+              <div class="proxy-list-actions">
+                <button id="proxy-refresh-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg> Làm mới</button>
+                <button id="proxy-test-all-btn" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-activity"></use></svg> Kiểm tra tất cả</button>
+                <button id="proxy-clear-all-btn" class="btn btn-danger"><svg class="ico" aria-hidden="true"><use href="#i-trash"></use></svg> Xóa tất cả</button>
+              </div>
+            </div>
+            <div id="proxy-list" class="proxy-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: CAI DAT ===== -->
+      <section class="tab-page" data-page="settings">
+        <div class="page-inner narrow">
+          <h2 class="page-title"><svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg> Cài đặt</h2>
+
+          <div class="dash-card">
+            <div class="dash-card-head"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg> Tài khoản</div>
+            <div class="set-account">
+              <img id="set-avatar" class="account-avatar" alt="" referrerpolicy="no-referrer" />
+              <div class="account-meta">
+                <div id="set-name" class="account-name">—</div>
+                <div id="set-id" class="account-id"></div>
+              </div>
+              <button id="logout-btn" class="btn btn-danger"><svg class="ico" aria-hidden="true"><use href="#i-power"></use></svg> Đăng xuất</button>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg> Tùy chọn gửi tin</div>
+
+            <div class="set-row">
+              <div>
+                <div class="set-label">Delay random giữa mỗi tin (ms)</div>
+                <div class="set-desc">App sẽ nghỉ ngẫu nhiên từ 50% đến 100% delay đã đặt. Ví dụ nhập 60000ms thì mỗi lượt sẽ random khoảng 30000-60000ms, như 35 giây rồi lượt sau có thể 60 giây.</div>
+              </div>
+              <input id="set-delay" class="num-input" type="number" min="0" step="500" value="3000" />
+            </div>
+
+            <div class="set-row">
+              <div>
+                <div class="set-label">Chèn icon ngẫu nhiên</div>
+                <div class="set-desc">Mỗi tin thêm vài icon khác nhau để tránh bị quét trùng spam.</div>
+              </div>
+              <label class="switch">
+                <input id="set-randomize" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head"><svg class="ico" aria-hidden="true"><use href="#i-palette"></use></svg> Giao diện</div>
+            <div class="set-row">
+              <div>
+                <div class="set-label">Chế độ màu</div>
+                <div class="set-desc">Sáng hoặc tối cho toàn bộ panel.</div>
+              </div>
+              <div class="theme-switch">
+                <button class="theme-opt" data-theme="dark"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg> Tối</button>
+                <button class="theme-opt" data-theme="light"><svg class="ico" aria-hidden="true"><use href="#i-sun"></use></svg> Sáng</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Phiên bản &amp; cập nhật</div>
+            <div class="set-row">
+              <div>
+                <div class="set-label">Ứng dụng</div>
+                <div class="set-desc">Phiên bản file cài đặt (.exe).</div>
+              </div>
+              <div id="ver-app" class="ver-value">—</div>
+            </div>
+            <div class="set-row">
+              <div>
+                <div class="set-label">Giao diện</div>
+                <div class="set-desc">Được cập nhật tự động từ máy chủ, không cần cài lại.</div>
+              </div>
+              <div id="ver-ui" class="ver-value">—</div>
+            </div>
+            <div id="update-status" class="note"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> Chưa kiểm tra cập nhật.</div>
+            <div class="row-saved">
+              <button id="update-check-btn" class="btn btn-ghost">Kiểm tra cập nhật</button>
+              <button id="update-apply-btn" class="btn btn-primary hidden">Cập nhật ngay</button>
+            </div>
+          </div>
+
+          <div class="row-end">
+            <button id="save-settings" class="btn btn-primary"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> Lưu cài đặt</button>
+            <span id="settings-saved" class="saved-hint"></span>
+          </div>
+        </div>
+      </section>
+
+      <div id="chat-message-context-menu" class="chat-message-context-menu hidden"></div>
+
+      <div id="chat-image-viewer" class="chat-image-viewer hidden">
+        <button id="chat-image-viewer-close" class="chat-image-viewer-close" title="Đóng">×</button>
+        <img id="chat-image-viewer-img" alt="Ảnh tin nhắn" referrerpolicy="no-referrer" />
+      </div>
+
+      <div id="chat-user-profile-overlay" class="chat-user-profile-overlay hidden">
+        <section class="chat-user-profile-card" role="dialog" aria-modal="true" aria-labelledby="chat-user-profile-title">
+          <header class="chat-user-profile-header">
+            <h2 id="chat-user-profile-title">Thông tin tài khoản</h2>
+            <button id="chat-user-profile-close" type="button" title="Đóng">×</button>
+          </header>
+          <div class="chat-user-profile-cover">
+            <img id="chat-user-profile-cover" alt="Ảnh bìa" referrerpolicy="no-referrer" />
+          </div>
+          <div class="chat-user-profile-identity">
+            <img id="chat-user-profile-avatar" class="chat-user-profile-avatar" alt="" referrerpolicy="no-referrer" />
+            <div>
+              <h3 id="chat-user-profile-name">—</h3>
+              <p id="chat-user-profile-status" class="hidden"></p>
+            </div>
+          </div>
+          <div id="chat-user-profile-stranger" class="chat-user-profile-stranger hidden">
+            <span>!</span> Cẩn trọng khi kết bạn với người lạ
+          </div>
+          <div class="chat-user-profile-actions">
+            <button id="chat-user-profile-primary" type="button" class="chat-user-profile-action primary">Kết bạn</button>
+            <button id="chat-user-profile-message" type="button" class="chat-user-profile-action">
+              <svg class="ico"><use href="#i-message"></use></svg> Nhắn tin
+            </button>
+          </div>
+          <div class="chat-user-profile-info">
+            <h3>Thông tin cá nhân</h3>
+            <div class="chat-user-profile-row"><span>Tên Zalo</span><strong id="chat-user-profile-zalo-name">—</strong></div>
+            <div id="chat-user-profile-gender-row" class="chat-user-profile-row hidden"><span>Giới tính</span><strong id="chat-user-profile-gender">—</strong></div>
+            <div id="chat-user-profile-dob-row" class="chat-user-profile-row hidden"><span>Ngày sinh</span><strong id="chat-user-profile-dob">—</strong></div>
+            <div id="chat-user-profile-created-row" class="chat-user-profile-row hidden"><span>Tham gia Zalo</span><strong id="chat-user-profile-created">—</strong></div>
+          </div>
+          <div id="chat-user-profile-error" class="chat-user-profile-error hidden"></div>
+        </section>
+      </div>
+
+      <div id="chat-local-name-overlay" class="chat-local-name-overlay hidden">
+        <div class="chat-local-name-card">
+          <button id="chat-local-name-close" class="chat-local-name-close" title="Đóng">×</button>
+          <div class="chat-local-name-icon"><svg class="ico"><use href="#i-edit"></use></svg></div>
+          <h2>Đặt tên gợi nhớ</h2>
+          <p>Tên này chỉ hiển thị trên ứng dụng của bạn, không đổi tên trên Zalo.</p>
+          <label class="field-label" for="chat-local-name-input">Tên gợi nhớ</label>
+          <input id="chat-local-name-input" class="text-input" maxlength="80" placeholder="Nhập tên bạn dễ nhớ..." />
+          <div class="chat-local-name-actions">
+            <button id="chat-local-name-reset" class="btn btn-ghost">Dùng tên Zalo</button>
+            <button id="chat-local-name-save" class="btn btn-primary">Lưu tên</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="chat-call-overlay" class="chat-call-overlay hidden">
+        <div class="chat-call-card">
+          <button id="chat-call-close" class="chat-call-close" title="Đóng">×</button>
+          <div class="chat-call-pulse">
+            <img id="chat-call-avatar" class="chat-call-avatar" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <h2 id="chat-call-name">—</h2>
+          <p id="chat-call-status">Đang gửi yêu cầu cuộc gọi...</p>
+          <div class="chat-call-note">Phiên gọi sẽ được duy trì đến khi bạn bấm nút đỏ. Âm thanh trực tiếp vẫn chưa được bộ API hỗ trợ.</div>
+          <button id="chat-call-end" class="chat-call-end"><svg class="ico"><use href="#i-phone"></use></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

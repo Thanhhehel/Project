@@ -1,0 +1,14 @@
+{
+  "allowAnyKey": true,
+  "keys": {
+    "LOCAL-DEV-KEY-2026": {
+      "expiresAt": "2099-12-31T23:59:59.000Z",
+      "maxDevices": 10,
+      "devices": [
+        "test-device-001",
+        "022b64e51cefc05f6b82644bbac8a3df"
+      ],
+      "note": "Default self-hosted development key"
+    }
+  }
+}
